@@ -128,7 +128,7 @@ def main():
     Tb = T[T >= 1.0]    # Bugaev / Reyna-Bugaev shown from 1 GeV
     curves.append((Tb, fm.guan_flux(Tb + fm.MUON_MASS, 1.0,
                                     fm.BUGAEV_A, fm.BUGAEV_B),
-                   "Mode 6 — Bugaev/Gaisser (1990)",
+                   "Mode 6 — Gaisser (1990)",
                    dict(color="#FF8F00", ls="-.", lw=1.6)))
     # Reyna-Bugaev log-polynomial fitted on 1-2000 GeV/c; it diverges
     # unphysically outside that range, so the curve is clipped there.
@@ -141,12 +141,6 @@ def main():
     for x, y, label, style in curves:
         ok = y > 0
         ax.loglog(x[ok], y[ok], label=label, **style)
-
-    ax.axhline(PDG_VERT_FLUX, color="0.4", ls="--", lw=1.0)
-    ax.text(2.5e-1, PDG_VERT_FLUX * 1.35,
-            r"PDG $\Phi_{\rm vert}(>1\,{\rm GeV}) = 7.0\times10^{-3}$"
-            r"$\,{\rm cm^{-2}s^{-1}sr^{-1}}$",
-            fontsize=7.5, color="0.35")
 
     ax.set_xlim(2e-1, 2e4)
     ax.set_ylim(1e-13, 3e-2)

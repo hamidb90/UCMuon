@@ -38,7 +38,7 @@ def main() -> int:
     d = np.logspace(0, np.log10(200), 100)
     a.plot(d, 13.6 * (1 + 0.038 * np.log(d * 265 / X0)), color="gray", lw=1, ls="--",
            label="Highland, log uncapped")
-    a.axhline(13.6, color="gray", lw=1, ls=":", label="Highland, log capped at 1 $X_0$ (to 1.4.1)")
+    a.axhline(13.6, color="gray", lw=1, ls=":", label="Highland, log capped at 1 $X_0$ (older releases)")
     a.axhline(14.7, color="gray", lw=2, alpha=0.5, label="thick-target limit, 14.7 MeV")
     for code, (c, m, _) in STYLE.items():
         for beam, fill in ((300, True), (50, False)):

@@ -1,0 +1,20 @@
+EcoMug cylinder residual traced, 2026-11-26. UCMuGen as in UCMuon 1.5.0,
+EcoMug v2.2, cylinder_raytrace.cc, 4 seeds (11-14) x 1e7 muons per generator.
+
+  hit fraction    UCMuGen caps off  0.42487% +- 0.00103%   (Geant4 case 2: 0.4229%)
+                  EcoMug            0.43505% +- 0.00104%   (Geant4 case 3: 0.4352%)
+                  EcoMug / UCMuGen  +2.40%  (Geant4: +2.99%)
+
+  Only muons with theta > 55 deg reach the plate from the wall. Per 5-degree
+  bin the hit probabilities agree (pulls +0.2, +1.3, +0.6 in 55-70 deg), so the
+  position/azimuth sampling is the same. The zenith distributions are not:
+
+    bin [deg]  UCMuGen frac  EcoMug frac  ratio
+    55-60      0.1009        0.0987       0.978
+    60-65      0.0835        0.0830       0.993
+    65-70      0.0631        0.0650       1.031
+
+  EcoMug's per-bin hit probability weighted with UCMuGen's zenith distribution:
+  0.42662%, +0.41% from UCMuGen (about 1 sigma). The residual is the flux:
+  EcoMug::Generate() samples EcoMug's built-in spectrum even after
+  SetDifferentialFlux (see README, "Third trap").
