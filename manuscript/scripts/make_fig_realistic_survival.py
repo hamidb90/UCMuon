@@ -102,9 +102,9 @@ def main() -> None:
     ax_bot.axhline(-1, color="green", lw=0.8, ls=":")
     ax_bot.set_ylabel("Δ vs Geant4 [%]")
     ax_bot.set_ylim(-14, 4)
-    ax_bot.set_xlabel("Overburden [m.w.e.]")
+    ax_bot.set_xlabel("Overburden [m w.e.]")
     ax_bot.set_xticks(mwe_ticks)
-    ax_bot.set_xticklabels([f"{m:.0f}" for m in mwe_ticks])
+    ax_bot.set_xticklabels([f"{m:g}" for m in mwe_ticks])
 
     secax = ax_top.secondary_xaxis("top", functions=(
         lambda x: x / ROCK_DENSITY, lambda x: x * ROCK_DENSITY))

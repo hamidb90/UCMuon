@@ -11,6 +11,12 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+def pct(v):
+    """Signed one-decimal percentage, plain 0.0 when it rounds to zero (no -0.0)."""
+    v = round(v, 1)
+    return "0.0" if v == 0 else f"{v:+.1f}"
+
+
 REPO = Path(__file__).resolve().parents[2]
 SUMMARY = REPO / "benchmark" / "results" / "benchmark_summary_v2.csv"
 OUT = REPO / "manuscript" / "tab_exitke.tex"
@@ -46,7 +52,7 @@ def main() -> int:
     lines += [r"\midrule", r"\multicolumn{7}{l}{\textit{Difference from \geantfour{} [\%]}} \\"]
     for d in depths:
         g = ke["Geant4"][d]
-        lines.append(f"{d:<3d} & ---   & " + " & ".join(f"${(ke[c][d] / g - 1) * 100:+.1f}$" for c in CODES[1:]) + r" \\")
+        lines.append(f"{d:<3d} & ---   & " + " & ".join(f"${pct((ke[c][d] / g - 1) * 100)}$" for c in CODES[1:]) + r" \\")
     lines += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
     OUT.write_text("\n".join(lines))
     print(f"[ok] wrote {OUT}")

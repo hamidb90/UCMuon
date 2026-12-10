@@ -79,3 +79,28 @@ surface and would not show this deficit. The point is narrower and still worth
 making: the cylindrical surface is incomplete, it is the natural choice when
 enclosing a detector, and selecting it produces a badly wrong normalisation with
 no diagnostic.
+
+### Third trap: EcoMug's `Generate()` ignores the custom flux
+
+`SetDifferentialFlux` reaches EcoMug's rate integrator and a separate
+`GenerateFromCustomJ()`, but `Generate()`, the call `cylinder_g4.cc` makes,
+always samples EcoMug's built-in spectrum. So case 3 combines the shared-flux
+surface rate with EcoMug's own zenith distribution, and that is the whole of the
+3% residual between cases 2 and 3 (`cylinder_raytrace.cc`, RESULTS_20261126.txt).
+`GenerateFromCustomJ()` is no way out on a cylinder in v2.2: its acceptance
+multiplies by the cosine of the *previous* muon's azimuth and it falls back to
+`Generate()` for outward draws.
+
+## cylinder_raytrace.cc
+
+Cases 2 and 3 of `cylinder_g4.cc` with straight lines instead of Geant4 (the
+Geant4 run is transportation-only in vacuum anyway), so it needs only the two
+headers:
+
+```
+c++ -std=c++17 -O2 -I../include -I<EcoMug dir> cylinder_raytrace.cc -o cylinder_raytrace
+for s in 11 12 13 14; do ./cylinder_raytrace 2 10000000 $s; ./cylinder_raytrace 3 10000000 $s; done
+```
+
+Each run prints the hit fraction and, per 5-degree zenith bin, the number of
+muons generated and the number that hit the plate.

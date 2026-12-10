@@ -70,9 +70,9 @@ def panel(ax, rows, column, csda, title):
 def main() -> int:
     fig, (a, b) = plt.subplots(1, 2, figsize=(9.0, 4.0), sharey=True)
     panel(a, load(RES / "backward_validation_20261019.csv"), "T_backward", True,
-          "(a) mode 1, at the calibration nodes")
+          "(a) uncalibrated, at the calibration nodes")
     panel(b, load(RES / "backward_validation_offnode_20261020.csv"), "T_backward_calibrated",
-          False, "(b) mode 2 (default), between the nodes")
+          False, "(b) calibrated (default), between the nodes")
     a.set_ylabel(r"$T_{\rm backward}\,/\,T_{\rm forward}$")
     a.set_ylim(0.80, 1.08)
     handles = [Line2D([], [], marker=m, ls="", color="k", mfc="k" if e == "UCMuon-MC" else "none")

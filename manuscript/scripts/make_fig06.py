@@ -282,9 +282,9 @@ def make_fig06(all_codes: dict[str, dict], out_pdf: Path) -> None:
     ax_bot.axhline(-1, color="green",  lw=0.8, ls=":")
     ax_bot.set_ylabel("Δ vs Geant4 [%]")
     ax_bot.set_ylim(-5, 5)
-    ax_bot.set_xlabel("Overburden [m.w.e.]")
+    ax_bot.set_xlabel("Overburden [m w.e.]")
     ax_bot.set_xticks(DEPTHS_MWE)
-    ax_bot.set_xticklabels([f"{d:.0f}" for d in DEPTHS_MWE])
+    ax_bot.set_xticklabels([f"{d:g}" for d in DEPTHS_MWE])
 
     # Secondary depth-in-metres axis on top panel
     secax = ax_top.secondary_xaxis("top", functions=(
